@@ -167,6 +167,46 @@ def garch_walk_forward(ret: pd.Series, dates, **spec) -> pd.Series:
     return pd.Series(out, name="garch")
 
 
+# ---------------------------------------------------------------- VaR
+
+def var_from_variance(var_fc, p: float, dist: str = "normal", nu: float | None = None):
+    """1일 VaR(%, 양수 = 손실 크기). 분산 예측 σ²와 표준화 분포의 p 분위수로 만든다. 평균 수익률은 0으로 둔다.
+    dist="t"면 분산이 1이 되도록 표준화한 Student-t(자유도 nu)를 쓴다.
+    """
+    if dist == "normal":
+        q = stats.norm.ppf(p)
+    else:
+        q = stats.t.ppf(p, nu) * np.sqrt((nu - 2) / nu)
+    return -np.sqrt(np.asarray(var_fc)) * q
+
+
+def _bern_ll(x, n, pi):
+    from scipy.special import xlogy
+    return xlogy(n - x, 1 - pi) + xlogy(x, pi)
+
+
+def kupiec(hits, p: float) -> tuple[int, float, float]:
+    """Kupiec(1995) 무조건부 적중률 검정. 반환: (초과 횟수, 초과 비율, p값). H0: 초과 비율 = p."""
+    h = np.asarray(hits, dtype=int)
+    T, x = len(h), int(h.sum())
+    lr = -2 * (_bern_ll(x, T, p) - _bern_ll(x, T, x / T))
+    return x, x / T, float(stats.chi2.sf(lr, 1))
+
+
+def christoffersen(hits) -> float:
+    """Christoffersen(1998) 독립성 검정 p값. H0: 오늘 초과 여부가 어제 초과 여부와 무관(초과가 몰려 나오지 않음)."""
+    h = np.asarray(hits, dtype=int)
+    a, b = h[:-1], h[1:]
+    n00, n01 = int(((a == 0) & (b == 0)).sum()), int(((a == 0) & (b == 1)).sum())
+    n10, n11 = int(((a == 1) & (b == 0)).sum()), int(((a == 1) & (b == 1)).sum())
+    pi = (n01 + n11) / len(b)
+    pi0 = n01 / max(n00 + n01, 1)
+    pi1 = n11 / max(n10 + n11, 1)
+    ll0 = _bern_ll(n01 + n11, len(b), pi)
+    ll1 = _bern_ll(n01, n00 + n01, pi0) + _bern_ll(n11, n10 + n11, pi1)
+    return float(stats.chi2.sf(-2 * (ll0 - ll1), 1))
+
+
 # ---------------------------------------------------------------- 그림
 
 def setup_plot():
