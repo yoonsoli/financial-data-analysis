@@ -15,6 +15,7 @@ dependencies = [
     "statsmodels>=0.15.0",
     "timesfm[torch]>=3.0.2",
     "torch>=2.9",
+    "yfinance>=1.8.0",
 ]
 
 # Linux(GPU 서버)는 CUDA 12.6 빌드, macOS는 PyPI 기본 빌드(CPU/MPS)를 쓴다.

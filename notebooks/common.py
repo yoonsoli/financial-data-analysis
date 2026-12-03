@@ -4,6 +4,7 @@
 t일 분산 예측(%², 수익률 × 100 기준)이다.
 """
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -12,9 +13,21 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-PROC = ROOT / "data" / "processed"
-TABLES = ROOT / "results" / "tables"
-FIGS = ROOT / "results" / "figures"
+
+# 시장 선택: 노트북 첫 셀에서 os.environ["MARKET"]을 정한 뒤 import한다. 기본은 KOSPI.
+# KOSPI는 처음 만든 경로를 그대로 쓰고, 다른 시장은 data/processed/<시장>/, results/<시장>/에 따로 저장한다.
+MARKETS = {"kospi": "KOSPI", "ndx": "NASDAQ-100", "spx": "S&P 500"}
+MARKET = os.environ.get("MARKET", "kospi")
+MARKET_NAME = MARKETS[MARKET]
+if MARKET == "kospi":
+    PROC = ROOT / "data" / "processed"
+    TABLES = ROOT / "results" / "tables"
+    FIGS = ROOT / "results" / "figures"
+else:
+    PROC = ROOT / "data" / "processed" / MARKET
+    TABLES = ROOT / "results" / MARKET / "tables"
+    FIGS = ROOT / "results" / MARKET / "figures"
+DATA_FILE = PROC / f"{MARKET}.csv"
 
 # docs/plan.md "기간 나누기"
 PERIODS = {
@@ -33,14 +46,19 @@ def period_of(dates: pd.DatetimeIndex) -> np.ndarray:
 
 
 def build_dataset() -> tuple[pd.DataFrame, float]:
-    """raw 두 파일을 이어 붙이고 수익률·Parkinson 분산·배율 조정 정답값을 만든다.
+    """raw 파일에서 수익률·Parkinson 분산·배율 조정 정답값을 만든다.
+    KOSPI는 Yahoo(~2014-09-10)와 네이버(2014-09-11~)를 이어 붙이고, 미국 지수는 Yahoo 하나만 쓴다(src/collect_us.py).
 
     반환: (자료, c). c = 학습 구간 mean(r²) / mean(Parkinson).
     """
-    y = pd.read_csv(RAW / "kospi_yahoo.csv", parse_dates=["date"])
-    n = pd.read_csv(RAW / "kospi_naver.csv", parse_dates=["date"])
-    y["source"], n["source"] = "yahoo", "naver"
-    df = pd.concat([y[y.date < NAVER_START], n[n.date >= NAVER_START]])
+    if MARKET == "kospi":
+        y = pd.read_csv(RAW / "kospi_yahoo.csv", parse_dates=["date"])
+        n = pd.read_csv(RAW / "kospi_naver.csv", parse_dates=["date"])
+        y["source"], n["source"] = "yahoo", "naver"
+        df = pd.concat([y[y.date < NAVER_START], n[n.date >= NAVER_START]])
+    else:
+        df = pd.read_csv(RAW / f"{MARKET}_yahoo.csv", parse_dates=["date"])
+        df["source"] = "yahoo"
     df = df.sort_values("date").set_index("date")
 
     df["ret"] = 100 * np.log(df.close).diff()  # 로그 종가 수익률, %
@@ -56,7 +74,7 @@ def build_dataset() -> tuple[pd.DataFrame, float]:
 
 
 def load_dataset() -> pd.DataFrame:
-    return pd.read_csv(PROC / "kospi.csv", parse_dates=["date"], index_col="date")
+    return pd.read_csv(DATA_FILE, parse_dates=["date"], index_col="date")
 
 
 # ---------------------------------------------------------------- 손실함수

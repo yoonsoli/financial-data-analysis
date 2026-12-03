@@ -1,0 +1,35 @@
+시장: S&P 500
+=== 1. 미래 훼손 테스트: t일 이후를 망가뜨려도 t일 예측이 같아야 한다
+상대 차이 최댓값:
+ RW            0.000000
+MA5           0.000000
+GARCH-N 고정    0.000000
+GARCH-N 매일    0.000025
+{'Chronos-Bolt': ('amazon/chronos-bolt-base', 'log_pk', 2048), 'Chronos-2': ('amazon/chronos-2', 'pk', 2048), 'TimesFM-2.5': ('google/timesfm-2.5-200m-pytorch', 'log_pk', 2048)}
+Chronos-Bolt: 미래 훼손 후 분위수 상대 차이 최댓값 = 7.73e-07
+Chronos-2: 미래 훼손 후 분위수 상대 차이 최댓값 = 1.17e-06
+TimesFM-2.5: 미래 훼손 후 분위수 상대 차이 최댓값 = 1.49e-07
+
+=== 2. 누수가 있으면 점수가 어떻게 되나 (조정 구간 QLIKE_pk)
+                           QLIKE_pk  MSE_pk
+MA5 (정상)                     0.4272  1.6577
+MA5 (오늘 값 포함=누수)             0.2166  1.0775
+GARCH-N 고정 (정상)              0.3827  1.7429
+Chronos-2(0shot) (정상)        0.3882  1.5876
+Chronos-Bolt(0shot) (정상)     0.4008  1.6420
+Chronos-T5(0shot) (정상)       0.4466  1.6526
+TimesFM-2.5(0shot) (정상)      0.3992  1.6213
+Chronos-Bolt (오늘 값 포함=누수)    0.1490  0.7027
+Chronos-2 (오늘 값 포함=누수)       0.1565  0.6730
+TimesFM-2.5 (오늘 값 포함=누수)     0.1504  0.6913
+
+=== 3. 고정 모수 GARCH 손 계산과 코드 결과 비교
+손 계산 vs 코드 상대 차이 최댓값: 4.440892098500626e-16
+
+=== 4. 예측력 크기 (조정 구간): log 예측 vs log 실제의 상관과 R²
+MA5 (정상)                         상관 0.649  R² 0.421
+GARCH-N 고정 (정상)                  상관 0.618  R² 0.382
+Chronos-2(0shot) (정상)            상관 0.660  R² 0.435
+Chronos-2 (오늘 값 포함=누수)           상관 0.877  R² 0.770
+Chronos-Bolt(0shot) (정상)         상관 0.661  R² 0.437
+Chronos-Bolt (오늘 값 포함=누수)        상관 0.884  R² 0.782

@@ -26,6 +26,7 @@ uv add <패키지>                           # 의존성 추가 (pyproject.toml�
 
 - `data/raw/` 원본 그대로. 고치지 않는다. 출처는 `data/raw/SOURCES.md`.
 - `data/processed/` 노트북이 raw에서 다시 만들 수 있어야 한다.
+- 시장 확장: `notebooks/ndx_*`, `spx_*`는 KOSPI 노트북과 같은 코드를 NASDAQ-100·S&P 500에 돌린 것이다(첫 셀에서 `MARKET` 지정). 결과는 `data/processed/<시장>/`, `results/<시장>/`에 있다.
 - `notebooks/` 단계별 노트북. 번호 순서대로 실행하면 결과가 재현돼야 한다. 오래 걸리는 단계(Chronos)는 예측값을 `data/processed/`에 저장해 두고 다음 노트북이 읽는다.
 - `results/tables/`, `results/figures/` 보고서용 표·그림. `report/` 보고서·발표 자료.
 - 데이터 파일도 제출물이라 git에 커밋한다.

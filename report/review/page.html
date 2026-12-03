@@ -1,0 +1,291 @@
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 96px; }
+.hero { padding: 56px 0 8px; }
+.kicker { color: var(--muted); font-size: 14px; }
+.hero h1 { font-size: 34px; margin: 8px 0 16px; letter-spacing: -0.01em; }
+.answer { font-size: 19px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--ai); border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.toc a { font-size: 13px; color: var(--ink-2); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; background: var(--card); }
+.toc a:hover { color: var(--ink); }
+section { margin-top: 64px; scroll-margin-top: 16px; }
+.step { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+section > h2 { font-size: 25px; margin: 4px 0 6px; }
+.lead { color: var(--ink-2); margin-bottom: 4px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-top: 14px; }
+.card h3 { font-size: 15px; margin-bottom: 2px; }
+.card .cap { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+ul.pts { margin: 12px 0 0; padding-left: 18px; color: var(--ink-2); } ul.pts li { margin: 4px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 760px) { .two, .three { grid-template-columns: 1fr; } .hero { padding-top: 64px; } .hero h1 { font-size: 27px; } }
+.player { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.player h3 { font-size: 16px; margin: 6px 0 4px; }
+.player p { color: var(--ink-2); font-size: 14.5px; }
+.player .who { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.strip { display: flex; gap: 2px; margin-top: 14px; height: 10px; } .strip span { border-radius: 3px; }
+.strip-cap { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.tl { border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border); background: var(--card); min-width: 0; }
+.tl .t1 { font-weight: 650; } .tl .t2 { color: var(--muted); font-size: 13px; } .tl .t3 { color: var(--ink-2); font-size: 13.5px; margin-top: 4px; }
+.tl.train { border-top: 4px solid var(--muted-line); } .tl.tune { border-top: 4px solid var(--muted); } .tl.test { border-top: 4px solid var(--ink); }
+@media (max-width: 760px) { .timeline { grid-template-columns: 1fr; } }
+.rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+@media (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+.rule { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.rule .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--card); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.rule .rt { font-weight: 650; } .rule .rd { color: var(--ink-2); font-size: 14px; }
+.verdict { font-weight: 650; }
+.verdict.yes::before { content: "● "; color: var(--good); } .verdict.no::before { content: "○ "; color: var(--muted); } .verdict.edge::before { content: "◐ "; color: var(--ink-2); }
+.pass::before { content: "✓ "; } .fail::before { content: "✕ "; }
+td.pass { color: var(--good); font-weight: 600; } td.fail { color: var(--critical); font-weight: 600; }
+.qa { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.qa .q { color: var(--muted); font-size: 13px; font-weight: 600; } .qa .a { font-size: 17px; font-weight: 650; margin: 4px 0; } .qa p { color: var(--ink-2); font-size: 14.5px; }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.callout { border-left: 3px solid var(--ink-2); padding: 4px 14px; margin-top: 14px; color: var(--ink-2); }
+footer { margin-top: 72px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--grid); padding-top: 16px; }
+.theme { position: fixed; right: 16px; top: 16px; z-index: 20; border: 1px solid var(--border); background: var(--card); color: var(--ink-2); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+<!--SPLIT-->
+<button class="theme" id="theme" type="button">어둡게</button>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">금융공학 기말 프로젝트 · 팀 검토용 요약 · 결과 수치는 저장소 <code>results/tables/</code>에서 자동 생성</div>
+  <h1>KOSPI를 배운 적 없는 AI가<br>금융 전용 모형보다 내일의 위험을 잘 맞힐까?</h1>
+  <div class="answer"><strong>본 시험에서는 AI가 더 잘 맞혔다.</strong> 2025~2026년 본 시험에서 범용 AI 3개가 1~3위를 했다. 연습 시험 1·2위였던 금융 모형은 시장 분위기가 바뀌자 무너졌다. 다만 <strong>단순한 5일 평균과는 차이가 없었다.</strong></div>
+  <div class="tiles" id="tiles"></div>
+  <nav class="toc" id="toc"></nav>
+</header>
+
+<section id="s1">
+  <div class="step">1 · 도입</div>
+  <h2>금융 전용 모형과 범용 AI를 맞붙였다</h2>
+  <p class="lead">"내일 주가가 얼마나 출렁일까(변동성)"를 맞히는 시합이다. 변동성은 위험 관리의 기본 재료다(손실 한도, 옵션 가격).</p>
+  <div class="three" style="margin-top:14px">
+    <div class="player"><span class="badge fin">금융 전용 모형</span><h3>GARCH · GJR-GARCH</h3><p>금융 연구에서 나온 공식. "오늘 크게 출렁이면 내일도 출렁인다"를 수식으로 표현한다. GJR은 "떨어질 때 더 출렁인다"까지 넣었다.</p><div class="who">KOSPI 과거 자료로 공식의 숫자를 맞춘다</div></div>
+    <div class="player"><span class="badge ai">범용 AI 모형</span><h3>Chronos · TimesFM</h3><p>Amazon·Google이 전기·날씨·교통 등 수많은 시계열로 미리 학습시킨 AI. 주가지수는 학습자료에 없다. 과거 변동성 기록을 넣으면 다음 값을 내놓는다.</p><div class="who">KOSPI로 추가 학습하지 않고 그대로 쓴다(제로샷)</div></div>
+    <div class="player"><span class="badge base">기준모형</span><h3>Random Walk · 이동평균</h3><p>"내일 = 오늘"(Random Walk), "내일 = 최근 5일(20일) 평균". 복잡한 모형이 이보다 못하면 쓸 이유가 없다.</p><div class="who">비교의 출발점</div></div>
+  </div>
+  <div class="card"><h3>시합에 나간 모형 10개</h3><div class="cap">앙상블 = GJR-GARCH와 Chronos-2의 예측을 반씩 섞은 것</div><div id="roster"></div></div>
+</section>
+
+<section id="s2">
+  <div class="step">2 · 자료</div>
+  <h2>KOSPI 30년, 위기 때마다 변동성이 치솟았다</h2>
+  <p class="lead">1997~2026년 7,367거래일. 하루 변동성은 그날 고가·저가 차이로 계산했다(Parkinson 방식). 그림은 20일 평균을 연 단위로 바꾼 값이다.</p>
+  <div class="card"><div id="volchart"></div><div id="vol-tv"></div></div>
+  <ul class="pts">
+    <li>본 시험 구간(2025~2026)은 연 41.7%로, 연습 구간(16.5%)의 2.5배다. KOSPI는 2,399에서 5,221로 올랐다.</li>
+    <li>자료 출처: 네이버 증권(2014-09 이후), Yahoo Finance(그 이전).</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <div class="step">3 · 시험 규칙</div>
+  <h2>공부 → 연습 시험 → 본 시험, 본 시험은 딱 한 번</h2>
+  <div class="strip" aria-hidden="true"><span style="flex:25;background:var(--muted-line)"></span><span style="flex:3;background:var(--muted)"></span><span style="flex:2;background:var(--ink)"></span></div>
+  <div class="strip-cap"><span>1997</span><span>실제 기간 길이 비율</span><span>2026</span></div>
+  <div class="timeline">
+    <div class="tl train"><div class="t1">학습 (공부)</div><div class="t2">1997~2021 · 6,167일</div><div class="t3">GARCH 공식의 숫자를 맞춘다</div></div>
+    <div class="tl tune"><div class="t1">연습 시험</div><div class="t2">2022~2024 · 735일</div><div class="t3">설정을 고른다</div></div>
+    <div class="tl test"><div class="t1">본 시험</div><div class="t2">2025~2026 · 465일</div><div class="t3">한 번만 채점</div></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><div class="n">1</div><div><div class="rt">어제까지의 정보만 쓴다</div><div class="rd">내일을 예측할 때 오늘 종가까지만 본다. 미래 자료를 망가뜨려도 예측이 그대로인지 직접 점검했다.</div></div></div>
+    <div class="rule"><div class="n">2</div><div><div class="rt">본 시험 전에 설정을 못 박는다</div><div class="rd">어떤 모형·설정으로 본 시험을 칠지 연습 시험 결과로 정하고 미리 기록했다(사전 등록). 본 시험 결과를 보고 바꾸지 않는다.</div></div></div>
+    <div class="rule"><div class="n">3</div><div><div class="rt">채점: 오차 점수(QLIKE), 작을수록 좋다</div><div class="rd">실제와 예측의 비율로 계산하고, 위험을 작게 본 실수를 더 크게 깎는다. 0이면 완벽.</div></div></div>
+    <div class="rule"><div class="n">4</div><div><div class="rt">차이가 진짜인지 검정한다</div><div class="rd">두 모형의 점수 차이가 우연인지 Diebold-Mariano 검정으로 본다. p값이 0.05 미만이면 "진짜 차이".</div></div></div>
+  </div>
+  <div class="card"><h3>오차 점수(QLIKE) 예시: 실제 변동성이 2일 때</h3><div id="qlike"></div><div class="note">같은 배수로 틀려도 작게 본 쪽(1)이 크게 본 쪽(4)보다 더 깎인다. 위험을 작게 보는 실수가 더 위험하기 때문이다.</div></div>
+</section>
+
+<section id="s4">
+  <div class="step">4 · 연습 시험 (2022~2024)</div>
+  <h2>연습에서는 금융 모형과 앙상블이 1·2위</h2>
+  <div class="card"><h3>연습 시험 오차 점수</h3><div class="cap">짧을수록 잘 맞힘 · 회색 = 기준모형</div><div id="tunebar"></div></div>
+  <div class="two">
+    <div class="card"><h3>GJR이 찾은 사실: 떨어질 때 더 출렁인다</h3><div class="cap">같은 3% 충격이 다음 날 분산을 얼마나 키우나 (1997~2021 추정)</div><div id="asym"></div></div>
+    <div class="card"><h3>연습 시험만 보면</h3><ul class="pts" style="margin-top:4px">
+      <li>앙상블(0.289)과 GJR-GARCH(0.304)가 1·2위.</li>
+      <li>위 순위로 본 시험 모형을 골랐다: <strong>GJR-GARCH(최근 5년), Chronos-2, 앙상블</strong>.</li>
+      <li>다만 상위권끼리 차이는 대부분 우연 수준이었다(예: 앙상블 vs 5일 평균 p = 0.056).</li></ul></div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="step">5 · 본 시험 (2025~2026)</div>
+  <h2>본 시험에서는 순위가 뒤집혔다</h2>
+  <div class="card"><h3>연습 순위 → 본 시험 순위</h3><div class="cap">색 = 강조한 4개 모형, 회색 = 나머지</div><div id="slope"></div><div id="slope-tv"></div></div>
+  <div class="card"><h3>차이가 진짜인가? (본 시험, 오차 점수 기준)</h3><div id="sig"></div><div class="note">p값이 0.05 미만이면 우연으로 보기 어려운 진짜 차이.</div></div>
+</section>
+
+<section id="s6">
+  <div class="step">6 · 왜 뒤집혔나</div>
+  <h2>시장 분위기가 바뀌었고, GJR은 조용한 시절에 맞춰져 있었다</h2>
+  <div class="two">
+    <div class="card"><h3>구간별 평균 변동성 (연 %)</h3><div class="cap">본 시험만 강조</div><div id="regime"></div></div>
+    <div class="card"><h3>GJR-GARCH(최근 5년)가 배운 것</h3><ul class="pts" style="margin-top:4px">
+      <li>2020~2024년 자료로 공식을 맞췄다. 그 시기는 비교적 조용했다.</li>
+      <li>그래서 "충격이 와도 <strong>5일</strong>이면 평소 수준(연 <strong>19%</strong>)으로 돌아간다"고 믿는 모형이 됐다.</li>
+      <li>본 시험의 변동성은 계속 연 40%대에 머물렀다. GJR은 위험을 실제의 <strong>0.80배</strong>로 작게 예측했다.</li>
+      <li>AI는 정해진 '평소 수준' 없이 최근 값을 따라가서 버텼다. 5일 평균도 같은 이유로 버텼다.</li></ul></div>
+  </div>
+  <div class="card"><h3>본 시험 구간: 실제 변동성과 예측 (20일 평균, 연 %)</h3><div class="cap">마우스를 올리면 날짜별 값</div><div id="testline"></div><div id="testline-tv"></div></div>
+</section>
+
+<section id="s7">
+  <div class="step">7 · 폭락의 날</div>
+  <h2>2026년 3월 4일 −12.8%, 모든 모형의 위험 한도가 뚫렸다</h2>
+  <p class="lead">선 = 99% 위험 한도(VaR): "내일 손실이 이 선을 넘을 확률은 1%". 막대가 선 아래로 내려가면 한도를 넘은 손실이다.</p>
+  <div class="card"><div id="event"></div><div id="event-tv"></div></div>
+  <ul class="pts"><li>전날(−7.5%)에 반응해 GJR의 한도가 가장 넓었지만(11.6%) 그래도 부족했다.</li><li>폭락 직후에는 모든 모형의 한도가 크게 넓어졌다.</li></ul>
+</section>
+
+<section id="s8">
+  <div class="step">8 · 위험 관리</div>
+  <h2>99% 위험 한도: 연습에선 금융 모형·앙상블만 합격, 본 시험에선 모두 불합격</h2>
+  <p class="lead">목표는 "손실이 한도를 넘는 날 1%". 그보다 많으면 위험을 작게 본 것이다(Kupiec 검정으로 합격 여부 판정).</p>
+  <div class="two">
+    <div class="card"><h3>연습 시험 (2022~2024)</h3><div class="cap">한도를 넘은 날의 비율</div><div id="var-tune"></div></div>
+    <div class="card"><h3>본 시험 (2025~2026)</h3><div class="cap">한도를 넘은 날의 비율</div><div id="var-test"></div></div>
+  </div>
+  <div class="card"><h3>합격 여부</h3><div id="var-table"></div></div>
+</section>
+
+<section id="s9">
+  <div class="step">9 · 결과를 믿을 수 있나</div>
+  <h2>속임수(데이터 누수)는 없었다</h2>
+  <div class="card"><div id="checks"></div></div>
+</section>
+
+<section id="s10">
+  <div class="step">10 · 결론</div>
+  <h2>정리</h2>
+  <div class="three">
+    <div class="qa"><div class="q">Q1. 범용 AI가 금융 모형만큼 맞히나?</div><div class="a">본 시험에서는 더 잘 맞혔다</div><p>2세대 AI 3개가 대표 금융 모형보다 확실히 나았다(p ≤ 0.002). 그러나 5일 평균과는 차이가 없다. "AI가 똑똑해서"라기보다 "최근을 빨리 따라가서"에 가깝다.</p></div>
+    <div class="qa"><div class="q">Q2. 금융 지식(하락 비대칭)을 넣으면 나아지나?</div><div class="a">조용한 시기에만 나아졌다</div><p>하락이 위험을 2.6~3배 키운다는 사실은 뚜렷했다. 하지만 그 지식을 넣은 GJR은 분위기가 바뀐 본 시험에서 꼴찌였다.</p></div>
+    <div class="qa"><div class="q">Q3. 위험 관리(VaR)에서도 의미가 있나?</div><div class="a">급변기엔 모두 실패</div><p>99% 한도는 전 모형 불합격. 손실 초과가 목표의 2.4~4.5배였다. 어떤 예측 모형도 폭풍 같은 시장의 꼬리 위험은 다 잡지 못했다.</p></div>
+  </div>
+  <div class="callout"><strong>가장 큰 교훈:</strong> 연습 시험 1·2위가 본 시험 5·10위가 됐다. 연습 결과만 보고했다면 "GJR이 최선"이라는 틀린 결론을 냈을 것이다. 설정을 미리 고정하고 본 시험을 한 번만 친 절차가 이 함정을 드러냈다.</div>
+  <div class="card"><h3>한계 (보고서에 꼭 적을 것)</h3><ul class="pts" style="margin-top:4px">
+    <li>본 시험은 465일, 시장 국면 하나뿐이다. 조용한 시기가 다시 오면 순위는 또 바뀔 수 있다.</li>
+    <li>Chronos-Bolt는 학습자료 목록이 공개되지 않았다(나머지 3개는 KOSPI 없음을 확인).</li>
+    <li>AI를 KOSPI로 추가 학습시키는 미세조정은 하지 않았다(향후 과제).</li>
+    <li>"전체 기간 GARCH가 나았으니 그걸로 바꾸자"는 사후 선택은 하지 않는다. 결론은 사전 등록한 모형으로만 낸다.</li></ul></div>
+</section>
+
+<section id="s11">
+  <div class="step">부록</div>
+  <h2>전체 성적표</h2>
+  <div class="card"><h3>주요 모형 10개 (오차 점수 QLIKE, 작을수록 좋음)</h3><div class="cap">p값: 본 시험에서 각 기준과의 차이 검정(Diebold-Mariano). 예측/실제: 1보다 작으면 위험을 작게 봄</div><div id="full"></div></div>
+  <div class="card"><h3>GARCH 계열 16개: 연습과 본 시험의 순위가 거의 반대</h3><div class="cap">[10y]·[5y] = 최근 10년·5년 자료로만 추정, (매일) = 매일 다시 추정(비교용)</div><div id="garch-apx"></div></div>
+</section>
+<footer>생성: <code>uv run python report/review/build_html.py</code> · 원자료: <code>results/tables/04_*.csv</code>, <code>05_*.csv</code>, <code>data/processed/</code> · 노트북: <code>notebooks/01~05</code></footer>
+</div>
+<!--SPLIT-->
+const M = DATA.models, byKey = Object.fromEntries(M.map((m) => [m.key, m]));
+const rankOf = (k) => { const s = [...M].sort((a, b) => a[k] - b[k]).map((m) => m.key); return (m) => s.indexOf(m.key) + 1; };
+const rT = rankOf("tune"), rS = rankOf("test");
+const $ = (id) => document.getElementById(id);
+const verdict = (p, better) => (p === null ? ["–", ""] : p < 0.05 ? [better, "yes"] : p < 0.1 ? ["차이 없음 (경계)", "edge"] : ["차이 없음", "no"]);
+const famRank = { ai: 0, fin: 1, ens: 2, base: 3 };
+
+function renderAll() {
+  for (const id of ["tiles", "toc", "roster", "volchart", "vol-tv", "qlike", "tunebar", "asym", "slope", "slope-tv", "sig", "regime", "testline", "testline-tv", "event", "event-tv", "var-tune", "var-test", "var-table", "checks", "full", "garch-apx"]) $(id).replaceChildren();
+
+  // 머리 타일
+  const bolt = byKey["Chronos-Bolt(0shot)"], gjr = byKey["GJR-N[5y]"];
+  for (const [l, v, s] of [["본 시험 1위", "Chronos-Bolt", "범용 AI · 오차 점수 " + fmt(bolt.test)],
+    ["연습 2위였던 GJR-GARCH", "본 시험 꼴찌", "오차 점수 " + fmt(gjr.tune) + " → " + fmt(gjr.test)],
+    ["99% 위험 한도(VaR)", "전 모형 불합격", "손실 초과 2.4~4.5% (목표 1%)"]]) {
+    const t = hEl("div", "tile", $("tiles")); hEl("div", "label", t, l); hEl("div", "value", t, v); hEl("div", "sub", t, s);
+  }
+  for (const s of document.querySelectorAll("section")) { const a = hEl("a", "", $("toc"), s.querySelector(".step").textContent.split("·").pop().trim()); a.href = "#" + s.id; }
+
+  // 1. 선수 명단
+  table($("roster"), [{ name: "모형", key: "name", swatch: true }, { name: "종류", get: (m) => FAMNAME[m.fam] }, { name: "한 줄 설명", get: (m) => ({
+    "RW": "내일 = 오늘", "MA5": "내일 = 최근 5일 평균", "MA20": "내일 = 최근 20일 평균", "GARCH-N": "변동성 군집 공식, 1997년부터 전부로 추정",
+    "GJR-N[5y]": "하락 비대칭까지 넣은 공식, 최근 5년으로 추정 (연습 1위 금융 모형)", "Chronos-T5(0shot)": "Amazon, 2024-03 공개, 1세대", "Chronos-Bolt(0shot)": "Amazon, 2024-11 공개",
+    "Chronos-2(0shot)": "Amazon, 2025-10 공개 (연습 1위 AI)", "TimesFM-2.5(0shot)": "Google, 2025-09 공개", "앙상블(w=0.5)": "GJR-GARCH와 Chronos-2를 반씩 섞음" }[m.key]) }],
+    [...M].sort((a, b) => famRank[a.fam] - famRank[b.fam]));
+
+  // 2. 30년 변동성
+  lineChart($("volchart"), { data: DATA.vol, series: [{ key: "v", name: "KOSPI 변동성", color: "var(--actual)", width: 1.5 }], yUnit: "%", height: 300, dec: 1,
+    bands: [{ from: "2022-01-01", to: "2024-12-31", label: "연습", fill: "var(--muted)" }, { from: "2025-01-01", to: "2026-12-31", label: "본 시험", fill: "var(--ink)" }],
+    markers: [{ d: "1998-06-01", label: "외환위기", dy: 18 }, { d: "2008-10-24", label: "금융위기", dy: 18 }, { d: "2020-03-19", label: "코로나", dy: 34, left: true }, { d: "2026-03-04", label: "2026.3 폭락", dy: 52, left: true }] });
+  const yr = {}; for (const r of DATA.vol) { (yr[r.d.slice(0, 4)] ||= []).push(r.v); }
+  tableView($("vol-tv"), [{ name: "연도", key: "y" }, { name: "평균 변동성(연 %)", key: "v", num: true }], Object.entries(yr).map(([y, a]) => ({ y, v: (a.reduce((s, x) => s + x, 0) / a.length).toFixed(1) })));
+
+  // 3. QLIKE 예시
+  const ql = (a, f) => a / f - Math.log(a / f) - 1;
+  table($("qlike"), [{ name: "예측", key: "f", num: true }, { name: "상황", key: "s" }, { name: "오차 점수", get: (r) => ql(2, r.f).toFixed(2), num: true }],
+    [{ f: 2, s: "정확히 맞힘" }, { f: 4, s: "2배 크게 봄 (위험 과대평가)" }, { f: 1, s: "절반으로 작게 봄 (위험 과소평가)" }]);
+
+  // 4. 연습 막대
+  const bars = (k) => [...M].sort((a, b) => a[k] - b[k]).map((m) => ({ label: m.name, value: m[k], fam: m.fam, bold: ["GJR-N[5y]", "앙상블(w=0.5)", "Chronos-2(0shot)"].includes(m.key),
+    extra: [{ value: (k === "tune" ? rT(m) : rS(m)) + "위", label: "순위" }, { value: fmt(m[k + "_bias"], 2) + "배", label: "예측/실제" }] }));
+  barChart($("tunebar"), { items: bars("tune"), xMax: 0.7, valName: "오차 점수", aria: "연습 시험 오차 점수 막대" });
+  const a = DATA.asym["GJR-N"];
+  barChart($("asym"), { items: [{ label: "+3% 상승 충격", value: a.alpha * 9, color: "var(--base)" }, { label: "−3% 하락 충격", value: (a.alpha + a.gamma) * 9, color: "var(--fin)", bold: true, note: `(${a.ratio.toFixed(1)}배)` }],
+    labelWidth: 120, valFmt: (v) => "+" + v.toFixed(2), tickFmt: (v) => v, valName: "다음 날 분산 증가(%²)", noLegend: true, aria: "하락 비대칭" });
+
+  // 5. 순위 변화
+  const emph = new Set(["Chronos-Bolt(0shot)", "TimesFM-2.5(0shot)", "GJR-N[5y]", "앙상블(w=0.5)"]);
+  slopeChart($("slope"), { leftTitle: "연습 시험 순위", rightTitle: "본 시험 순위", aria: "연습 순위에서 본 시험 순위로",
+    items: M.map((m) => ({ label: m.name, a: rT(m), b: rS(m), fam: m.fam, emph: emph.has(m.key), extra: [{ value: fmt(m.tune) + " → " + fmt(m.test), label: "오차 점수" }] })) });
+  tableView($("slope-tv"), [{ name: "모형", key: "name", swatch: true }, { name: "연습 점수", get: (m) => fmt(m.tune), num: true }, { name: "연습 순위", get: (m) => rT(m) + "위", num: true }, { name: "본 시험 점수", get: (m) => fmt(m.test), num: true }, { name: "본 시험 순위", get: (m) => rS(m) + "위", num: true }], [...M].sort((x, y) => x.test - y.test));
+  const c2 = byKey["Chronos-2(0shot)"], g = byKey["GARCH-N"], ens = byKey["앙상블(w=0.5)"], ts = byKey["TimesFM-2.5(0shot)"];
+  const sigRows = [
+    { c: "Chronos-Bolt vs GJR-GARCH(최근 5년)", p: bolt.p_gjr, w: "AI가 확실히 나음" },
+    { c: "TimesFM-2.5 vs GJR-GARCH(최근 5년)", p: ts.p_gjr, w: "AI가 확실히 나음" },
+    { c: "Chronos-2 vs GARCH", p: g.p_c2, w: "AI가 나음" },
+    { c: "Chronos-Bolt vs 5일 이동평균", p: bolt.p_ma5, w: "" },
+    { c: "Chronos-2 vs 5일 이동평균", p: c2.p_ma5, w: "" },
+    { c: "앙상블 vs Chronos-2", p: ens.p_c2, w: "" },
+    { c: "Chronos-Bolt vs Random Walk", p: bolt.p_rw, w: "AI가 확실히 나음" }];
+  const st = table($("sig"), [{ name: "비교", key: "c" }, { name: "p값", get: (r) => (r.p < 0.0001 ? "0.0001 미만" : fmt(r.p, 4)), num: true }, { name: "판정", get: (r) => verdict(r.p, r.w)[0] }], sigRows);
+  st.querySelectorAll("tbody tr").forEach((tr, i) => tr.lastChild.classList.add("verdict", verdict(sigRows[i].p, sigRows[i].w)[1]));
+
+  // 6. 국면
+  const R = DATA.regime;
+  barChart($("regime"), { items: [{ label: "학습 1997~2021", value: R.train, color: "var(--muted-line)" }, { label: "GJR이 배운 2020~2024", value: R.est5y, color: "var(--muted-line)" }, { label: "GJR이 믿은 '평소'", value: R.gjr_lr, color: "var(--muted-line)" }, { label: "연습 2022~2024", value: R.tune, color: "var(--muted-line)" }, { label: "본 시험 2025~2026", value: R.test, color: "var(--ink-2)", bold: true }],
+    labelWidth: 150, xMax: 48, valFmt: (v) => v.toFixed(1) + "%", tickFmt: (v) => v + "%", valName: "연율 변동성", noLegend: true, aria: "구간별 평균 변동성" });
+  const ser = [{ key: "actual", name: "실제", short: "실제", color: "var(--actual)", width: 2.5 }, { key: "bolt", name: "Chronos-Bolt (AI, 1위)", short: "Chronos-Bolt", color: "var(--ai)" },
+    { key: "garch", name: "GARCH (1997~ 전체)", short: "GARCH", color: "var(--base)" }, { key: "gjr", name: "GJR-GARCH (최근 5년, 꼴찌)", short: "GJR(5년)", color: "var(--fin)" }];
+  lineChart($("testline"), { data: DATA.testline, series: ser, yUnit: "%", height: 300, monthStep: 2, markers: [{ d: "2026-03-04", label: "3.4 폭락", dy: 0 }], aria: "본 시험 구간 실제와 예측" });
+  tableView($("testline-tv"), [{ name: "날짜", key: "d" }, ...ser.map((s) => ({ name: s.short, get: (r) => r[s.key].toFixed(1), num: true }))], DATA.testline.filter((_, i) => i % 10 === 0));
+
+  // 7. 폭락의 날
+  eventChart($("event"), { data: DATA.event, lines: [{ key: "gjr", name: "99% 한도: GJR-GARCH(최근 5년)", color: "var(--fin)" }, { key: "c2", name: "99% 한도: Chronos-2", color: "var(--ai)" }], mark: { d: "2026-03-04", label: "−12.8%" }, aria: "2026년 3월 폭락 전후 수익률과 위험 한도" });
+  tableView($("event-tv"), [{ name: "날짜", key: "d" }, { name: "수익률", get: (r) => r.ret.toFixed(2) + "%", num: true }, { name: "한도 GJR", get: (r) => "−" + r.gjr.toFixed(2) + "%", num: true }, { name: "한도 Chronos-2", get: (r) => "−" + r.c2.toFixed(2) + "%", num: true }, { name: "한도를 넘음", get: (r) => [r.ret < -r.gjr ? "GJR" : "", r.ret < -r.c2 ? "Chronos-2" : ""].filter(Boolean).join(", ") || "" }], DATA.event);
+
+  // 8. VaR
+  const vbars = (k, pk) => [...M].sort((x, y) => x[k] - y[k]).map((m) => ({ label: m.name, value: m[k] * 100, fam: m.fam, note: m[pk] >= 0.05 ? "✓ 합격" : "", extra: [{ value: m[pk] >= 0.05 ? "합격" : "불합격", label: "Kupiec p = " + fmt(m[pk], 3) }] }));
+  barChart($("var-tune"), { items: vbars("var99_tune", "var99_tune_p"), xMax: 5, labelWidth: 150, ref: { value: 1, label: "목표 1%" }, valFmt: (v) => v.toFixed(1) + "%", tickFmt: (v) => v + "%", noLegend: true, valName: "한도 초과 비율" });
+  barChart($("var-test"), { items: vbars("var99_test", "var99_test_p"), xMax: 5, labelWidth: 150, ref: { value: 1, label: "목표 1%" }, valFmt: (v) => v.toFixed(1) + "%", tickFmt: (v) => v + "%", noLegend: true, valName: "한도 초과 비율" });
+  const okc = (p) => (r) => (r[p] >= 0.05 ? "pass" : "fail");
+  table($("var-table"), [{ name: "모형", key: "name", swatch: true },
+    { name: "연습 99%", get: (r) => pct(r.var99_tune) + (r.var99_tune_p >= 0.05 ? " 합격" : " 불합격"), num: true, cls: okc("var99_tune_p") },
+    { name: "본 시험 99%", get: (r) => pct(r.var99_test) + (r.var99_test_p >= 0.05 ? " 합격" : " 불합격"), num: true, cls: okc("var99_test_p") },
+    { name: "본 시험 95%", get: (r) => pct(r.var95_test) + (r.var95_test_p >= 0.05 ? " 합격" : " 불합격"), num: true, cls: okc("var95_test_p") }], [...M].sort((x, y) => famRank[x.fam] - famRank[y.fam]));
+
+  // 9. 검증
+  table($("checks"), [{ name: "점검", key: "c" }, { name: "방법", key: "m" }, { name: "결과", key: "r" }], [
+    { c: "미래 정보 사용", m: "예측일 이후 자료를 일부러 5~50배로 망가뜨리고 다시 예측", r: "예측 변화 없음 (차이 0~0.003%, 계산 오차 수준)" },
+    { c: "누수가 있었다면?", m: "오늘 값을 몰래 넣은 버전과 비교 (연습 구간)", r: "점수 0.34 → 0.13으로 급락. 실제 점수는 정상 범위" },
+    { c: "AI가 시험지를 미리 봤나", m: "모형 카드·논문의 학습자료 확인", r: "KOSPI·주가지수 없음 (Bolt는 목록 비공개)" },
+    { c: "공개일 이후로만 채점", m: "모든 AI가 공개된 2025-10-21 이후 " + DATA.n.robust + "일만 따로", r: "순위 같음: Bolt · TimesFM · 5일 평균 · Chronos-2, GJR 꼴찌" },
+    { c: "다시 돌려도 같은가", m: "노트북 01~04를 처음부터 다시 실행", r: "데이터·결과 표가 바이트 단위로 같음" }]);
+
+  // 부록
+  table($("full"), [{ name: "모형", key: "name", swatch: true }, { name: "연습", get: (m) => fmt(m.tune), num: true }, { name: "본 시험", get: (m) => fmt(m.test), num: true }, { name: "순위", get: (m) => rS(m) + "위", num: true },
+    { name: "공개 후 구간", get: (m) => fmt(m.robust), num: true }, { name: "예측/실제", get: (m) => fmt(m.test_bias, 2), num: true },
+    { name: "p vs RW", get: (m) => (m.p_rw === null ? "–" : m.p_rw < 0.0001 ? "0.0001 미만" : fmt(m.p_rw, 4)), num: true }, { name: "p vs 5일 평균", get: (m) => fmt(m.p_ma5, 3), num: true }, { name: "p vs GJR", get: (m) => fmt(m.p_gjr, 4), num: true }],
+    [...M].sort((x, y) => x.test - y.test).map((m) => ({ ...m, _cls: m.key === "GJR-N[5y]" ? "hl" : m.key === "Chronos-Bolt(0shot)" ? "hl-ai" : "" })));
+  const GA = DATA.garch_apx, rk = (k) => { const s = [...GA].sort((x, y) => x[k] - y[k]).map((r) => r.key); return (r) => s.indexOf(r.key) + 1; }, gt = rk("tune"), gs = rk("test");
+  table($("garch-apx"), [{ name: "GARCH 계열 설정", key: "key" }, { name: "연습 점수", get: (r) => fmt(r.tune), num: true }, { name: "연습 순위", get: (r) => gt(r) + "위", num: true }, { name: "본 시험 점수", get: (r) => fmt(r.test), num: true }, { name: "본 시험 순위", get: (r) => gs(r) + "위", num: true }],
+    [...GA].sort((x, y) => gt(x) - gt(y)).map((r) => ({ ...r, _cls: r.key === "GJR-N[5y]" ? "hl" : "" })));
+}
+renderAll();
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderAll, 200); });
+const tb = $("theme");
+const cur = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const setBtn = () => (tb.textContent = cur() === "dark" ? "밝게" : "어둡게"); setBtn();
+tb.addEventListener("click", () => { document.documentElement.dataset.theme = cur() === "dark" ? "light" : "dark"; setBtn(); });
